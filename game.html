@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Game Silang-Silang</title>
+  <style>
+    body {
+      font-family: Arial;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #6191a7;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    #game {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 5px;
+    }
+
+    .cell {
+      width: 100px;
+      height: 100px;
+      background-color: #b46e6e;
+      border: 2px solid #c2bdbd;
+      font-size: 40px;
+      text-align: center;
+      line-height: 100px;
+      cursor: pointer;
+    }
+
+    .cell:hover {
+      background-color: #aaaaaa;
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+
+    #reset {
+      margin-top: 10px;
+      padding: 8px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Game Silang-Silang (X-O)</h1>
+  <div id="game"></div>
+  <div id="status">Giliran: X</div>
+  <button id="reset">Reset Game</button>
+
+  <script>
+    const game = document.getElementById("game");
+    const statusText = document.getElementById("status");
+    const resetButton = document.getElementById("reset");
+
+    let currentPlayer = "X";
+    let board = ["", "", "", "", "", "", "", "", ""];
+    let gameOver = false;
+
+    function renderBoard() {
+      game.innerHTML = "";
+      board.forEach((cell, index) => {
+        const cellDiv = document.createElement("div");
+        cellDiv.classList.add("cell");
+        cellDiv.textContent = cell;
+        cellDiv.addEventListener("click", () => makeMove(index));
+        game.appendChild(cellDiv);
+      });
+    }
+
+    function makeMove(index) {
+      if (board[index] === "" && !gameOver) {
+        board[index] = currentPlayer;
+        checkWinner();
+        currentPlayer = currentPlayer === "X" ? "O" : "X";
+        if (!gameOver) {
+          statusText.textContent = "Giliran: " + currentPlayer;
+        }
+        renderBoard();
+      }
+    }
+
+    function checkWinner() {
+      const winPatterns = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8], 
+        [0, 3, 6], [1, 4, 7], [2, 5, 8], 
+        [0, 4, 8], [2, 4, 6]             
+      ];
+
+      for (let pattern of winPatterns) {
+        const [a, b, c] = pattern;
+        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+          statusText.textContent = "Pemenang: " + board[a];
+          gameOver = true;
+          return;
+        }
+      }
+
+      if (!board.includes("")) {
+        statusText.textContent = "Hasil: Seri!";
+        gameOver = true;
+      }
+    }
+
+    resetButton.addEventListener("click", () => {
+      board = ["", "", "", "", "", "", "", "", ""];
+      currentPlayer = "X";
+      gameOver = false;
+      statusText.textContent = "Giliran: X";
+      renderBoard();
+    });
+
+    renderBoard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="nilai1">Belajar Java Scrip</h1>
+    <p>sedang Belajar<em id="emTag">JavaScrip</em>dari Duniailkom<b></b></p>
+    <script>
+    let emNode = document.getElementById("emTag");
+
+ console.log(emNode.nodeName); // EM
+ console.log(emNode.nodeType); // 1
+ console.log(emNode.childNodes); // NodeList(1)
+ console.log(emNode.textContent); // JavaScript
+
+ emNode.textContent = "Document Object";
+ </script>
+</body>
+</html>
